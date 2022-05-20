@@ -8,8 +8,8 @@ First, noise vector a is added to signal vector t, in a polarity inversed form t
 to form x1 and x2. This noise vector must not have a sigma exceeding a certain percentage,
 to be estimated based off of the MEITD paper, comprised of Gaussian random noise.
 
-Then, x1 and x2 are processed by a dual-decomposition approach in parallel.
-they are then combined together and divided by two to eliminate the added noise.
+Then, x1 and x2 are processed by a dual-decomposition approach in parallel. ITD is used to extract rotations, 
+one from each of x1 and x2. they are then combined together and divided by two to eliminate the added noise.
 if the product has a suitably high WPE it is stored and extracted from t. 
 This WPE must be below the estimated sigma of t.
 
