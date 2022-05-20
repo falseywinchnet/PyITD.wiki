@@ -11,7 +11,7 @@ to be estimated based off of the MEITD paper, comprised of Gaussian random noise
 Then, x1 and x2 are processed by a dual-decomposition approach in parallel.
 they are then combined together and divided by two to eliminate the added noise.
 if the product has a suitably high WPE it is stored and extracted from t. 
-This WPE must be below the estimated sigma.
+This WPE must be below the estimated sigma of t.
 
 Any successful products from this process if produced directly from t, 
 are appended to an output table marked MF.
