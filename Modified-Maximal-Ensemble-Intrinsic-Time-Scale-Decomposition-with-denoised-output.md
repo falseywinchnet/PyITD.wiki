@@ -52,14 +52,17 @@ the median value and get the first and last peak exceeding the median value. pre
 the end of the FFT output to this table, where this method is being run as part of a modified 
 EFD (Empirical Fourier Decomposition) process.
 
-Extract three components.
-Subtract the middle component from the rotation and set it aside into another table.
+Extract three components using EFD.
+Subtract the middle(dominant frequency) component from the rotation and set it aside into another table.
 repeat this process for each rotation.
 
 add together all of the middle components.
-Subtract this from (x) and set it as aside as Y and set aside the residue as Z
+Subtract this from (x) and set the extracted components aside as Y and set aside the residue as Z
 
-Return Z and Y.
+Return Z and the array of Y.
 
-At this point, Y contains all of the stationary signal components, and Z contains all of the variance, noise or otherwise.
+Repeat steps 1-5 on Z, which will extract rotations and a residual.
+Return EFD components sorted by the rotation they were extracted from, followed by all MMEITD products, followed by the final trend.
+
+At this point, Y contain all rotations.  Y contains all of the stationary signal components, followed by nonstationary trends, followed by noise.
 I say contains but what i mean is I think it will contain and frankly i am not a scientist, i am a village idiot tinkering with algorithms
